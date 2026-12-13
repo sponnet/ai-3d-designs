@@ -18,6 +18,7 @@ Each design lives in its own folder under [`designs/`](./designs/) with source a
 - [**Acid badge**](./designs/acid-badge/): circular band with 24 evenly-spaced 3mm holes, 5mm apart center-to-center.
 - [**Bluetooth adapter box**](./designs/bluetooth-adapter-box/): small box with 46x21x8mm inner space, 1.5mm walls, a 10x4mm hole in one short wall, a 6mm round hole in a long wall and a separate push-fit lid with a slotted round grille.
 - [**TD-3-MO**](./designs/td3-mo/) (SolidCraft): look-alike model of a Behringer TD-3-MO bass line synth — bevelled knobs and bar-type selector knobs, jacks, buttons, switches, LEDs, panel fields, lines and labels. [Open in SolidCraft](https://solidcraft.io/app?open=https%3A%2F%2Fraw.githubusercontent.com%2Fsponnet%2Fai-3d-designs%2Frefs%2Fheads%2Fmain%2Fdesigns%2Ftd3-mo%2Ftd3-mo.sc)
+- [**Suet ball feeder (mushroom)**](./designs/suet-ball-feeder/) (SolidCraft): hanging bird feeder for three small suet balls with a slotted Ø55 mm tube, a mushroom cap with a raised logo and a bayonet lock; prints without supports. [Open in SolidCraft](https://solidcraft.io/app?open=https%3A%2F%2Fraw.githubusercontent.com%2Fsponnet%2Fai-3d-designs%2Frefs%2Fheads%2Fmain%2Fdesigns%2Fsuet-ball-feeder%2Fsuet-ball-feeder.sc)
 
 ## Outputs At A Glance
 
@@ -95,6 +96,11 @@ Each design lives in its own folder under [`designs/`](./designs/) with source a
   - [`designs/td3-mo/td3-mo.sc`](./designs/td3-mo/td3-mo.sc) — [open in SolidCraft](https://solidcraft.io/app?open=https%3A%2F%2Fraw.githubusercontent.com%2Fsponnet%2Fai-3d-designs%2Frefs%2Fheads%2Fmain%2Fdesigns%2Ftd3-mo%2Ftd3-mo.sc)
   - [`designs/td3-mo/td3-mo-iso.png`](./designs/td3-mo/td3-mo-iso.png)
   - ![TD-3-MO preview](./designs/td3-mo/td3-mo-iso.png)
+- Suet ball feeder SolidCraft design/STL/PNG:
+  - [`designs/suet-ball-feeder/suet-ball-feeder.sc`](./designs/suet-ball-feeder/suet-ball-feeder.sc) — [open in SolidCraft](https://solidcraft.io/app?open=https%3A%2F%2Fraw.githubusercontent.com%2Fsponnet%2Fai-3d-designs%2Frefs%2Fheads%2Fmain%2Fdesigns%2Fsuet-ball-feeder%2Fsuet-ball-feeder.sc)
+  - [`designs/suet-ball-feeder/tube.stl`](./designs/suet-ball-feeder/tube.stl)
+  - [`designs/suet-ball-feeder/cap.stl`](./designs/suet-ball-feeder/cap.stl)
+  - ![Suet ball feeder preview](./designs/suet-ball-feeder/suet-ball-feeder.png)
 
 ## Working with SolidCraft
 
