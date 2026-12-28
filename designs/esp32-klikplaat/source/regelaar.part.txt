@@ -1,0 +1,31 @@
+partdown 3
+part "Spanningsregelaar" {
+  use plate = part("klikplaat.part")
+  material "FR4" (density: 1850 kg/m3)
+  mass 5 g
+  color "#1f5f9e"
+  bought
+  designation "Vomtaric DC-DC step-down module 30 x 18 mm"
+  let l = plate.reg_l
+  let w = plate.reg_w
+  // rough: the outline is the user's size; parts on it are placed from the user's photo
+  sketch board_plan on xy {
+    pads = repeat(circle(d: 1.2 mm), at: [[1.7 mm, -1.6 mm], [4.2 mm, -1.6 mm], [w - 4.2 mm, -1.6 mm], [w - 1.7 mm, -1.6 mm], [1.7 mm, -l + 1.6 mm], [4.2 mm, -l + 1.6 mm], [w - 4.2 mm, -l + 1.6 mm], [w - 1.7 mm, -l + 1.6 mm]])
+    outline = rect(w, l, center: [w / 2, -l / 2]) - pads
+  }
+  board = extrude(board_plan, plate.reg_t)
+  // The coil sits almost at the right edge.
+  sketch coil_plan on board.top { c = rect(10 mm, 10.5 mm, center: [w - 5.1 mm, -14 mm], corner: 0.8 mm) }
+  coil = extrude(coil_plan, 4 mm)
+  coil_edge = chamfer(edges(coil.end, coil.sides), 0.4 mm)
+  sketch cap_plan on board.top { c = repeat(rect(1.6 mm, 3.2 mm), at: [[7.5 mm, -2.8 mm], [10.2 mm, -2.8 mm]])
+    d = repeat(rect(3.2 mm, 1.6 mm), at: [[10.2 mm, -21.7 mm], [10.2 mm, -24.4 mm], [w - 2.6 mm, -21.7 mm], [w - 2.6 mm, -24.4 mm]]) }
+  caps = extrude(cap_plan, 1.4 mm)
+  sketch chip_plan on board.top { ic = rect(3 mm, 3 mm, center: [3.4 mm, -12 mm])
+    r = repeat(rect(0.9 mm, 2.2 mm), at: row(from: [1.3 mm, -17.8 mm], to: [5.1 mm, -17.8 mm], count: 4)) }
+  chips = extrude(chip_plan, 0.8 mm)
+  color coil "#7f8379"
+  color caps "#b98363"
+  color chips "#2a2c2f"
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

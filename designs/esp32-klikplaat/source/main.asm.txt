@@ -1,0 +1,11 @@
+partdown 3
+assembly "Klikplaat ESP32, regelaar en CAN-bus" {
+  use plate = part("klikplaat.part")
+  use esp = part("esp32.part")
+  use reg = part("regelaar.part")
+  use can = part("canbus.part")
+  // Each board goes straight down into its clips.
+  joint esp_in = prismatic(plate.esp_place, esp.seat, same_way: true, limit: 0..25 mm, at: 0 mm)
+  joint reg_in = prismatic(plate.reg_place, reg.seat, same_way: true, limit: 0..25 mm, at: 0 mm)
+  joint can_in = prismatic(plate.can_place, can.seat, same_way: true, limit: 0..25 mm, at: 0 mm)
+}
