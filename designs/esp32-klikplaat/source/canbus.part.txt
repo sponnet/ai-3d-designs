@@ -1,0 +1,30 @@
+partdown 3
+part "CAN-bus-bordje" {
+  use plate = part("klikplaat.part")
+  material "FR4" (density: 1850 kg/m3)
+  mass 2 g
+  color "#1d5c8c"
+  bought
+  designation "ECSiNG SN65HVD230 CAN-bus module, 3.3 V"
+  let l = plate.can_l
+  let w = plate.can_w
+  let left = -plate.can_hole_in
+  let t = plate.can_t
+  // rough: every size is read off the user's product photo, scaled on the 2.54 mm hole pitch
+  sketch board_plan on xy {
+    big = repeat(circle(d: 3.1 mm), at: [[0, plate.can_holes / 2], [0, -plate.can_holes / 2]])
+    wires = repeat(circle(d: 1 mm), at: row(from: [10.16 mm, -6.35 mm], to: [10.16 mm, 6.35 mm], count: 6))
+    outline = rect(w, l, center: [left + w / 2, 0]) - big - wires
+  }
+  board = extrude(board_plan, t)
+  sketch chip_plan on board.top { c = rect(3.9 mm, 4.9 mm, center: [1 mm, 0]) }
+  chip = extrude(chip_plan, 1.5 mm)
+  sketch leg_plan on board.top { p = repeat(rect(6 mm, 0.45 mm), at: row(from: [1 mm, -1.905 mm], to: [1 mm, 1.905 mm], count: 4)) }
+  legs = extrude(leg_plan, 0.6 mm)
+  sketch small_plan on board.top { r = repeat(rect(1 mm, 2.2 mm), at: [[4.4 mm, 5 mm], [4.4 mm, -4.7 mm]]) }
+  small = extrude(small_plan, 0.5 mm)
+  color chip "#1b1c1e"
+  color legs "#c9ccd0"
+  color small "#2a2c2f"
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

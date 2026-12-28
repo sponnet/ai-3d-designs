@@ -1,0 +1,163 @@
+partdown 3
+part "Klikplaat" {
+  material "PETG"
+  color "#ece6da"
+  made by print(walls: 4, infill: 40, supports: false)
+  or made by print(walls: 4, infill: 40, supports: false), material "PLA", warning "PLA wordt zacht vanaf ongeveer 55 °C en de klikarmen breken er sneller in."
+  or made by print(process: "SLS"), material "PA12"
+
+  // why: 52 x 28 is the user's own size. The photo gives about 51 x 28, so a board that short also stays held.
+  param esp_l = 52 mm in 48..58 mm "ESP32 lengte"
+  param esp_w = 28 mm in 25..31 mm "ESP32 breedte"
+  // rough: usual thickness of these boards, not measured
+  param esp_t = 1.6 mm in 1..2 mm "ESP32 printdikte"
+  // why: 30 x 18 x 1.5 is the user's own size
+  param reg_l = 30 mm in 25..36 mm "Regelaar lengte"
+  param reg_w = 18 mm in 15..20 mm "Regelaar breedte"
+  param reg_t = 1.5 mm in 1..2 mm "Regelaar printdikte"
+  // rough: measured on the user's product photo, scaled on the 2.54 mm hole pitch, so about 0.5 mm either way
+  param can_l = 15.8 mm in 14.5..18 mm "CAN-bordje langs de gaatjes"
+  param can_w = 14.5 mm in 13..16 mm "CAN-bordje dwars op de gaatjes"
+  param can_t = 1.6 mm in 1..2 mm "CAN-bordje printdikte"
+  param can_holes = 10.9 mm in 9..13 mm "CAN afstand tussen de twee grote gaten"
+  param can_hole_in = 3.1 mm in 2..5 mm "CAN gat tot rand"
+
+  param gap = 0.15 mm in 0..0.5 mm "Speling naast elk bordje"
+  param catch = 1 mm in 0.6..1.5 mm "Klikhaak over de rand"
+  // why: header plastic 2.5 mm plus 6.1 mm of pin hang under the ESP32, and the extra height lets the clip arms bend further without cracking
+  param lift = 12 mm in 9..16 mm "Vrije hoogte onder de bordjes"
+  param base = 2.4 mm in 1.6..5 mm "Dikte van de plaat"
+  param arm = 1.4 mm in 1..2 mm "Dikte van de klikarm onderaan"
+  // rough: network cables run from about 5 to 7.5 mm; the user's cable was not measured
+  param cable_d = 6 mm in 4..8.5 mm "Dikte van de netwerkkabel"
+  // why: 4.8 mm lets every common small zip tie through, 2.5 and 3.6 mm wide too
+  param tie_w = 4.8 mm in 2.5..5 mm "Breedte van de tie-wraps"
+
+  // Where the boards stand: the USB end of the ESP32 stays at the plate's front edge.
+  let ex = -12.5 mm
+  let usb = -26 mm
+  let ant = usb + esp_l
+  let rx = 18.5 mm
+  let rl = rx - reg_w / 2
+  let rr = rx + reg_w / 2
+  let rt = 29 mm
+  let rb = rt - reg_l
+  let cy = -17.4 mm
+  let chx = rx - can_w / 2 + can_hole_in
+  let top_y = max(ant, rt) + 3.5 mm
+  let z0 = base + lift
+
+  // The cable lies halfway up the plate, far enough from the boards to solder and to leave the loose wires some slack.
+  param sad_x = 43.5 mm in 33.5..60 mm "Plaats van de kabelsteun naar rechts"
+  let sy = (top_y + usb - 3.5 mm) / 2
+  let sad_l = 22 mm
+  let plate_r = sad_x + sad_l + 3 mm
+  let sad_w = cable_d + 4.4 mm
+  let eye_h = 2.2 mm
+  let cab_z = base + eye_h + 1.8 mm + cable_d / 2 + 0.2 mm
+  let sad_top = cab_z - 0.15 * cable_d
+  let tie_a = sad_x + 5 mm
+  let tie_b = sad_x + sad_l - 5 mm
+
+  // One clip outline for all boards: e is the board's edge, s the way out, t the board, c the hook.
+  let clip = formula(e, s, t, g, c, is: polygon([
+    [e + s * (g - 0.6 mm), base - 0.6 mm], [e + s * (g - 0.6 mm), base], [e + s * g, base + 1.2 mm],
+    [e + s * g, z0 + t + 0.1 mm], [e - s * c, z0 + t + 0.45 mm], [e - s * c, z0 + t + 0.9 mm],
+    [e + s * (g + 0.25 mm), z0 + t + 3.2 mm], [e + s * (g + 1.7 mm), z0 + t + 3.2 mm], [e + s * (g + 1.7 mm), z0 + t + 2.6 mm],
+    [e + s * (g + 1 mm), z0 + t + 1.7 mm], [e + s * (g + arm), base + 1.2 mm], [e + s * (g + arm + 1 mm), base], [e + s * (g + arm + 1 mm), base - 0.6 mm]
+  ]))
+
+  // The flat plate; its underside is left plain for double-sided tape.
+  sketch plate_plan on xy {
+    // One plain rectangle, ending 3 mm past the cable saddle.
+    outline = rect(plate_r + 30.5 mm, top_y - usb + 3.5 mm, center: [(plate_r - 30.5 mm) / 2, sy], corner: 5 mm)
+  }
+  plate = extrude(plate_plan, base)
+  // Bevels: a clean top edge, and room for a squashed first layer.
+  top_bevel = chamfer(edges(plate.top, plate.sides), 0.8 mm)
+  bed_bevel = chamfer(edges(plate.bottom, plate.sides), 0.4 mm)
+
+  // Four corner blocks carry the ESP32 outside its pin rows.
+  let half = esp_w / 2
+  sketch esp_seat_plan on xy(base - 0.6 mm) {
+    usb_seat = rect(half - 7.8 mm, 9.2 mm, center: [ex + (half + 6.2 mm) / 2, usb + 1.9 mm], corner: 0.8 mm)
+    ant_seat = rect(half - 7.8 mm, 7 mm, center: [ex + (half + 6.2 mm) / 2, ant - 0.8 mm], corner: 0.8 mm)
+    seats = usb_seat + ant_seat + mirror(usb_seat + ant_seat, across: y, at: ex)
+  }
+  esp_seats = extrude(esp_seat_plan, lift + 0.6 mm + esp_t)
+  // The pocket between the end stops, which take the push and pull of the USB plug.
+  sketch esp_pocket_plan on xy(z0 + esp_t) { pocket = rect(esp_w + 4 mm, esp_l + 0.4 mm, center: [ex, (usb + ant) / 2]) }
+  esp_pocket = cut(esp_pocket_plan, depth: esp_t)
+
+  // Two clips on each long side, beside the ends of the pin rows.
+  sketch esp_front_clip_plan on xz(-(usb + 5 mm)) { r = clip(ex + half, 1, esp_t, gap, catch)
+    l = clip(ex - half, -1, esp_t, gap, catch) }
+  esp_front_clips = extrude(esp_front_clip_plan, 4 mm, both: true)
+  sketch esp_back_clip_plan on xz(-(ant - 2.7 mm)) { r = clip(ex + half, 1, esp_t, gap, catch)
+    l = clip(ex - half, -1, esp_t, gap, catch) }
+  esp_back_clips = extrude(esp_back_clip_plan, 4 mm, both: true)
+
+  // Blocks under the regulator, clear of its solder pads and hooks.
+  sketch reg_seat_plan on xy(base - 0.6 mm) {
+    left_top = rect(4.4 mm, 3 mm, center: [rl + 0.2 mm, rt - 6.7 mm], corner: 0.6 mm)
+    left_low = rect(4.4 mm, 5.5 mm, center: [rl + 0.2 mm, rt - 20.5 mm], corner: 0.6 mm)
+    right_low = rect(4.4 mm, 11 mm, center: [rr - 0.2 mm, rt - 15.5 mm], corner: 0.6 mm)
+    end_stop = rect(4.6 mm, 5 mm, center: [rl + 9.1 mm, rt + 0.2 mm], corner: 0.6 mm)
+  }
+  reg_seats = extrude(reg_seat_plan, lift + 0.6 mm + reg_t - 0.2 mm)
+  sketch reg_pocket_plan on xy(z0 + reg_t) { pocket = rect(reg_w + 2 * gap + 0.1 mm, reg_l + gap + 3 mm, center: [rx, rt + gap - (reg_l + gap + 3 mm) / 2]) }
+  reg_pocket = cut(reg_pocket_plan, depth: reg_t)
+
+  // why: these three spots are the only bare board edge between the coil, capacitors and solder pads
+  sketch reg_right_clip_plan on xz(-(rt - 6.3 mm)) { r = clip(rr, 1, reg_t, gap, catch) }
+  reg_right_clip = extrude(reg_right_clip_plan, 3.2 mm, both: true)
+  sketch reg_left_clip_plan on xz(-(rt - 13 mm)) { l = clip(rl, -1, reg_t, gap, catch) }
+  reg_left_clip = extrude(reg_left_clip_plan, 5 mm, both: true)
+  sketch reg_end_clip_plan on yz(rl + 9.1 mm) { e = clip(rb, -1, reg_t, gap, catch) }
+  reg_end_clip = extrude(reg_end_clip_plan, 4 mm, both: true)
+
+  // Two bars under the CAN board, clear of the soldered wires on its right.
+  sketch can_seat_plan on xy(base - 0.6 mm) {
+    bars = repeat(rect(can_w - 3.8 mm, 3.2 mm, center: [rx - 0.9 mm, 0], corner: 0.8 mm), at: [[0, cy + can_holes / 2], [0, cy - can_holes / 2]])
+  }
+  can_seats = extrude(can_seat_plan, lift + 0.6 mm)
+  // Loose pins in the two big holes place the board without needing its exact width.
+  sketch can_pin_plan on xy(z0 - 1 mm) { pins = repeat(circle(d: 2.4 mm), at: [[chx, cy + can_holes / 2], [chx, cy - can_holes / 2]]) }
+  can_pins = extrude(can_pin_plan, can_t + 1.8 mm)
+  can_pin_tips = chamfer(edges(can_pins.end, can_pins.sides), 0.6 mm)
+
+  // why: the hook is longer here because the board's size is only estimated
+  sketch can_clip_plan on yz(rx + can_w / 2 - 6.3 mm) { b = clip(cy + can_l / 2, 1, can_t, gap, catch + 0.15 mm)
+    f = clip(cy - can_l / 2, -1, can_t, gap, catch + 0.15 mm) }
+  can_clips = extrude(can_clip_plan, 5 mm, both: true)
+
+  // The cable saddle: a cradle that keeps the network cable from rolling away.
+  sketch saddle_plan on yz(sad_x) {
+    block = polygon([[sy - sad_w / 2 - 1 mm, base - 0.6 mm], [sy + sad_w / 2 + 1 mm, base - 0.6 mm], [sy + sad_w / 2 + 1 mm, base], [sy + sad_w / 2, base + 1 mm], [sy + sad_w / 2, sad_top], [sy - sad_w / 2, sad_top], [sy - sad_w / 2, base + 1 mm], [sy - sad_w / 2 - 1 mm, base]], corner: [0, 0, 0, 0, 1.2 mm, 1.2 mm, 0, 0])
+    saddle = block - circle(d: cable_d + 0.4 mm, center: [sy, cab_z])
+  }
+  saddle = extrude(saddle_plan, sad_l)
+  // Two eyes: each zip tie goes through above the plate, so the taped underside stays flat.
+  sketch eye_plan on xz(-sy) {
+    eyes = repeat(rect(tie_w + 0.6 mm, eye_h, center: [0, base + eye_h / 2]), at: [[tie_a, 0], [tie_b, 0]])
+  }
+  tie_eyes = cut(eye_plan, depth: 30 mm, both: true)
+
+  // Marks that show which board goes where, and which way round.
+  sketch mark_plan on xy(base) {
+    esp_name = text("ESP32", height: 5 mm, font: bold, at: [ex, 3 mm], align: center)
+    usb_name = text("USB", height: 4 mm, font: bold, at: [ex, usb + 6 mm], align: center)
+    usb_arrow = polygon([[ex - 3.5 mm, usb + 3.5 mm], [ex + 3.5 mm, usb + 3.5 mm], [ex, usb]])
+    coil = rect(7.6 mm, 9.6 mm, center: [rr - 7.4 mm, rt - 14 mm], corner: 1 mm) - rect(6 mm, 8 mm, center: [rr - 7.4 mm, rt - 14 mm], corner: 0.4 mm)
+    coil_name = text("4R7", height: 1.8 mm, font: bold, at: [rr - 7.4 mm, rt - 14.9 mm], align: center)
+    can_name = text("CAN", height: 3.6 mm, font: bold, at: [rx - 1.5 mm, cy - 1.8 mm], align: center)
+    cable_name = text("KABEL", height: 3 mm, font: bold, at: [sad_x + sad_l / 2, sy - sad_w / 2 - 5.5 mm], align: center)
+    can_pads = repeat(circle(d: 1.3 mm), at: row(from: [chx + 10.16 mm, cy - 6.35 mm], to: [chx + 10.16 mm, cy + 6.35 mm], count: 6))
+  }
+  marks = cut(mark_plan, depth: 0.5 mm)
+
+  frame print_bed = place(plate.bottom, at: [0, 0])
+  frame esp_place = place(origin: [ex, usb, z0], z: [0, 0, 1], x: [1, 0, 0])
+  frame reg_place = place(origin: [rl, rt, z0], z: [0, 0, 1], x: [1, 0, 0])
+  frame can_place = place(origin: [chx, cy, z0], z: [0, 0, 1], x: [1, 0, 0])
+}

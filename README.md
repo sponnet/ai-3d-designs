@@ -17,6 +17,7 @@ Each design lives in its own folder under [`designs/`](./designs/) with source a
 - [**Insta360 tripod leg (sliding slot)**](./designs/insta360-tripod-leg/): variation on the Insta360 tripod mount's leg — flat tapered blade with a rounded hub-end knuckle, but the pivot hole is replaced by a lengthwise slot so the leg can pivot and slide up along the pole once folded. Proposal for a single leg; the central hub is not modeled yet.
 - [**Acid badge**](./designs/acid-badge/): circular band with 24 evenly-spaced 3mm holes, 5mm apart center-to-center.
 - [**Bluetooth adapter box**](./designs/bluetooth-adapter-box/): small box with 46x21x8mm inner space, 1.5mm walls, a 10x4mm hole in one short wall, a 6mm round hole in a long wall and a separate push-fit lid with a slotted round grille.
+- [**Snap-in plate for ESP32, regulator and CAN bus**](./designs/esp32-klikplaat/) (3D Builds): 99x62mm plate that holds the three boards with clips, keeps the USB-C port reachable and has a cable saddle with zip tie eyes; flat underside for double-sided tape, prints without supports.
 - [**TD-3-MO**](./designs/td3-mo/) (SolidCraft): look-alike model of a Behringer TD-3-MO bass line synth — bevelled knobs and bar-type selector knobs, jacks, buttons, switches, LEDs, panel fields, lines and labels. [Open in SolidCraft](https://solidcraft.io/app?open=https%3A%2F%2Fraw.githubusercontent.com%2Fsponnet%2Fai-3d-designs%2Frefs%2Fheads%2Fmain%2Fdesigns%2Ftd3-mo%2Ftd3-mo.sc)
 - [**Suet ball feeder (mushroom)**](./designs/suet-ball-feeder/) (SolidCraft): hanging bird feeder for three suet balls with a slotted Ø60 mm tube, a mushroom cap with a raised logo and a bayonet lock; prints without supports. [Open in SolidCraft](https://solidcraft.io/app?open=https%3A%2F%2Fraw.githubusercontent.com%2Fsponnet%2Fai-3d-designs%2Frefs%2Fheads%2Fmain%2Fdesigns%2Fsuet-ball-feeder%2Fsuet-ball-feeder.sc)
 - [**MagSafe mount for Insta360 X4**](./designs/magsafe-insta360-mount/) (3D Builds): slim plate for a stick-on MagSafe ring with a small bolt housing at the edge, so the camera screws on in line with the ring; prints without supports.
@@ -93,6 +94,9 @@ Each design lives in its own folder under [`designs/`](./designs/) with source a
   - [`designs/bluetooth-adapter-box/lid.stl`](./designs/bluetooth-adapter-box/lid.stl)
   - [`designs/bluetooth-adapter-box/bluetooth-adapter-box.png`](./designs/bluetooth-adapter-box/bluetooth-adapter-box.png)
   - ![Bluetooth adapter box preview](./designs/bluetooth-adapter-box/bluetooth-adapter-box.png)
+- Snap-in plate for ESP32, regulator and CAN bus 3MF/STL:
+  - [`designs/esp32-klikplaat/klikplaat.3mf`](./designs/esp32-klikplaat/klikplaat.3mf), [`klikplaat.stl`](./designs/esp32-klikplaat/klikplaat.stl)
+  - ![Snap-in plate preview](./designs/esp32-klikplaat/klikplaat.png)
 - TD-3-MO SolidCraft design/PNG:
   - [`designs/td3-mo/td3-mo.sc`](./designs/td3-mo/td3-mo.sc) — [open in SolidCraft](https://solidcraft.io/app?open=https%3A%2F%2Fraw.githubusercontent.com%2Fsponnet%2Fai-3d-designs%2Frefs%2Fheads%2Fmain%2Fdesigns%2Ftd3-mo%2Ftd3-mo.sc)
   - [`designs/td3-mo/td3-mo-iso.png`](./designs/td3-mo/td3-mo-iso.png)

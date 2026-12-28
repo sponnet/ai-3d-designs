@@ -1,0 +1,47 @@
+partdown 3
+part "ESP32 devkit" {
+  use plate = part("klikplaat.part")
+  material "FR4" (density: 1850 kg/m3)
+  mass 9 g
+  color "#1c1d20"
+  bought
+  designation "ESP32 devkit HW-394, 30 pins, USB-C"
+  let l = plate.esp_l
+  let w = plate.esp_w
+  let t = plate.esp_t
+  // rough: the outline is the user's size; parts on it are placed from the user's photo
+  sketch board_plan on xy {
+    outline = rect(w, l, center: [0, l / 2], corner: 1 mm) - repeat(circle(d: 3 mm), at: [[-w / 2 + 2.5 mm, 2 mm], [w / 2 - 2.5 mm, 2 mm], [-w / 2 + 2.5 mm, l - 2 mm], [w / 2 - 2.5 mm, l - 2 mm]])
+  }
+  board = extrude(board_plan, t)
+  // The radio module at the far end, with its metal can.
+  sketch module_plan on board.top { m = rect(18 mm, 25.5 mm, center: [0, l - 12.75 mm]) }
+  module = extrude(module_plan, 0.8 mm)
+  sketch can_plan on module.top { m = rect(16 mm, 17.6 mm, center: [0, l - 16 mm], corner: 0.5 mm) }
+  can = extrude(can_plan, 2.3 mm)
+  // USB-C socket, hanging 2.5 mm over the edge.
+  sketch usb_plan on xz(2.5 mm) { u = rect(8.9 mm, 3.2 mm, center: [0, t + 1.6 mm], corner: 1.2 mm) }
+  usb = extrude(usb_plan, 7.4 mm, down: true)
+  sketch usb_mouth_plan on usb.front { u = rect(8.3 mm, 2.6 mm, center: [0, t + 1.6 mm], corner: 1 mm) - rect(6.6 mm, 0.7 mm, center: [0, t + 1.6 mm]) }
+  usb_mouth = cut(usb_mouth_plan, depth: 5 mm)
+  sketch button_plan on board.top { b = repeat(rect(3.2 mm, 4 mm), at: [[-7.4 mm, 3.2 mm], [7.4 mm, 3.2 mm]]) }
+  buttons = extrude(button_plan, 1.6 mm)
+  sketch chip_plan on board.top { bridge = rect(4 mm, 10 mm, center: [2.5 mm, 14.5 mm])
+    regulator = rect(6.5 mm, 3.6 mm, center: [-6 mm, 15 mm]) }
+  chips = extrude(chip_plan, 1.5 mm)
+  // Pin headers point down: 2.5 mm of plastic, then 6.1 mm of pin.
+  let pins = 15
+  let first = 9 mm
+  sketch strip_plan on board.bottom { s = rect(2.5 mm, 38.1 mm, center: [12.7 mm, -(first + 17.78 mm)])
+    s2 = rect(2.5 mm, 38.1 mm, center: [-12.7 mm, -(first + 17.78 mm)]) }
+  strips = extrude(strip_plan, 2.5 mm)
+  sketch pin_plan on xy(-8.6 mm) { p = repeat(rect(0.64 mm, 0.64 mm), at: row(from: [12.7 mm, first], to: [12.7 mm, first + 35.56 mm], count: pins))
+    p2 = repeat(rect(0.64 mm, 0.64 mm), at: row(from: [-12.7 mm, first], to: [-12.7 mm, first + 35.56 mm], count: pins)) }
+  pin_rows = extrude(pin_plan, 8.6 mm + t + 0.9 mm)
+  color can "#c9ccd0"
+  color usb "#c9ccd0"
+  color usb_mouth "#8b8f94"
+  color buttons "#b9bcc0"
+  color pin_rows "#d8b65a"
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
