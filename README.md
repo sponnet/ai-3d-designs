@@ -19,6 +19,7 @@ Each design lives in its own folder under [`designs/`](./designs/) with source a
 - [**Bluetooth adapter box**](./designs/bluetooth-adapter-box/): small box with 46x21x8mm inner space, 1.5mm walls, a 10x4mm hole in one short wall, a 6mm round hole in a long wall and a separate push-fit lid with a slotted round grille.
 - [**TD-3-MO**](./designs/td3-mo/) (SolidCraft): look-alike model of a Behringer TD-3-MO bass line synth — bevelled knobs and bar-type selector knobs, jacks, buttons, switches, LEDs, panel fields, lines and labels. [Open in SolidCraft](https://solidcraft.io/app?open=https%3A%2F%2Fraw.githubusercontent.com%2Fsponnet%2Fai-3d-designs%2Frefs%2Fheads%2Fmain%2Fdesigns%2Ftd3-mo%2Ftd3-mo.sc)
 - [**Suet ball feeder (mushroom)**](./designs/suet-ball-feeder/) (SolidCraft): hanging bird feeder for three suet balls with a slotted Ø60 mm tube, a mushroom cap with a raised logo and a bayonet lock; prints without supports. [Open in SolidCraft](https://solidcraft.io/app?open=https%3A%2F%2Fraw.githubusercontent.com%2Fsponnet%2Fai-3d-designs%2Frefs%2Fheads%2Fmain%2Fdesigns%2Fsuet-ball-feeder%2Fsuet-ball-feeder.sc)
+- [**MagSafe mount for Insta360 X4**](./designs/magsafe-insta360-mount/) (3D Builds): slim plate for a stick-on MagSafe ring with a small bolt housing at the edge, so the camera screws on in line with the ring; prints without supports.
 
 ## Outputs At A Glance
 
@@ -148,3 +149,6 @@ claude mcp add -s user solidcraft -- solidcraft-cli mcp
 - **Renders are capped at 262,144 triangles.** `render.preflight` reports `admission.triangles` and `render.scene` the triangles per body. A `solid.torus` is about 9,000 triangles; a cylinder is a few hundred. The render error only says *LimitExceeded … triangle/appearance/polyline admission cap*.
 - Sketch text becomes one body per letter, even with `operation: new`.
 - `timeline.redefine` keeps the feature type; to swap a torus for a cylinder, delete the feature and add a new one with the same `name`/`body_name`.
+- MagSafe mount for Insta360 X4 3MF/STL/STEP:
+  - [`designs/magsafe-insta360-mount/magsafe-insta360-mount.3mf`](./designs/magsafe-insta360-mount/magsafe-insta360-mount.3mf), [`holder.stl`](./designs/magsafe-insta360-mount/holder.stl), [`holder.step`](./designs/magsafe-insta360-mount/holder.step)
+  - ![MagSafe mount preview](./designs/magsafe-insta360-mount/magsafe-insta360-mount.png)

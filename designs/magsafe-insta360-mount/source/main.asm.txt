@@ -1,0 +1,9 @@
+partdown 3
+assembly "MagSafe-houder voor Insta360 X4" {
+  use houder = part("plate.part")
+  use ring = part("ring.part")
+  use bout = part("bolt.part")
+  joint ring_lijm = fixed(houder.ring_seat, ring.back)
+  joint bout_zit = fixed(houder.bolt_seat, bout.under_head, same_way: true)
+  check no_collisions()
+}
