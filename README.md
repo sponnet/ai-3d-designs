@@ -18,6 +18,7 @@ Each design lives in its own folder under [`designs/`](./designs/) with source a
 - [**Acid badge**](./designs/acid-badge/): circular band with 24 evenly-spaced 3mm holes, 5mm apart center-to-center.
 - [**Bluetooth adapter box**](./designs/bluetooth-adapter-box/): small box with 46x21x8mm inner space, 1.5mm walls, a 10x4mm hole in one short wall, a 6mm round hole in a long wall and a separate push-fit lid with a slotted round grille.
 - [**Snap-in plate for ESP32, regulator and CAN bus**](./designs/esp32-klikplaat/) (3D Builds): 99x62mm plate that holds the three boards with clips, keeps the USB-C port reachable and has a cable saddle with zip tie eyes; flat underside for double-sided tape, prints without supports.
+- [**MagSafe mount for Insta360 X4**](./designs/magsafe-insta360-mount/) (3D Builds): slim plate for a stick-on MagSafe ring with a small bolt housing at the edge, so the camera screws on in line with the ring; prints without supports.
 
 ## Outputs At A Glance
 
@@ -94,3 +95,6 @@ Each design lives in its own folder under [`designs/`](./designs/) with source a
 - Snap-in plate for ESP32, regulator and CAN bus 3MF/STL:
   - [`designs/esp32-klikplaat/klikplaat.3mf`](./designs/esp32-klikplaat/klikplaat.3mf), [`klikplaat.stl`](./designs/esp32-klikplaat/klikplaat.stl)
   - ![Snap-in plate preview](./designs/esp32-klikplaat/klikplaat.png)
+- MagSafe mount for Insta360 X4 3MF/STL/STEP:
+  - [`designs/magsafe-insta360-mount/magsafe-insta360-mount.3mf`](./designs/magsafe-insta360-mount/magsafe-insta360-mount.3mf), [`holder.stl`](./designs/magsafe-insta360-mount/holder.stl), [`holder.step`](./designs/magsafe-insta360-mount/holder.step)
+  - ![MagSafe mount preview](./designs/magsafe-insta360-mount/magsafe-insta360-mount.png)

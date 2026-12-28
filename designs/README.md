@@ -18,5 +18,6 @@ Each subdirectory is a self-contained JSCAD design (source + optional `render-pn
 | Insta360 tripod leg (sliding slot) | [`insta360-tripod-leg/`](insta360-tripod-leg/) |
 | Acid badge (24-hole circular band) | [`acid-badge/`](acid-badge/) |
 | Snap-in plate for ESP32, regulator and CAN bus (3D Builds) | [`esp32-klikplaat/`](esp32-klikplaat/) |
+| MagSafe mount for Insta360 X4 (3D Builds) | [`magsafe-insta360-mount/`](magsafe-insta360-mount/) |
 
 Shared tooling and conventions: [`../OPENJSCAD_SKILL.md`](../OPENJSCAD_SKILL.md).
