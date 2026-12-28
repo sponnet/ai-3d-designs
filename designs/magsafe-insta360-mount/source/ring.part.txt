@@ -1,0 +1,16 @@
+partdown 3
+part "MagSafe-ring" {
+  material "1018 steel"
+  color "#c9ced4"
+  bought
+  designation "MagSafe-ring, zelfklevend"
+
+  // rough: gangbare maten, want de maten van de gekochte ring zijn niet bekend. Meet de ring na.
+  param od = 56 mm in 50..60 mm "Buitendiameter ring"
+  param id = 45 mm in 38..50 mm "Binnendiameter ring"
+  param t = 0.6 mm in 0.3..4 mm "Dikte ring"
+
+  sketch plan on xy { band = circle(d: od) - circle(d: id) }
+  ring = extrude(plan, t)
+  frame back = place(ring.bottom, at: [0, 0])
+}
