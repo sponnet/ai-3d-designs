@@ -1,0 +1,67 @@
+partdown 3
+part "Houder" {
+  use ring = part("ring.part")
+  use bolt = part("bolt.part")
+  material "PETG"
+  color "#e9e3d8"
+  made by print(walls: 4, infill: 100)
+  or made by print(process: "SLS"), material "PA12"
+
+  param thick = 7 mm in 4..10 mm "Dikte van de ring"
+  param open_d = 30 mm in 0..38 mm "Opening in het midden"
+  // why: het bouthuisje moet vrij blijven van een MagSafe-houder tot ongeveer 64 mm breed
+  param reach = 47 mm in 45..90 mm "Midden ring tot camera"
+  param arm_w = 28 mm in 22..40 mm "Breedte bij de camera"
+  param rim = 2.75 mm in 2..6 mm "Rand rond de ring"
+  param thread_out = 5 mm in 4..6 mm "Draad die uitsteekt"
+  param play = 0.25 mm in 0.1..0.5 mm "Speling rond de ring"
+
+  let r_out = ring.od / 2 + play + rim
+  // De bout schuift vlak over de ring naar binnen, dus de kop blijft net boven het oppervlak
+  // why: een verzonken bout met een sleuf in de plaat was in de test veel zwakker
+  let axis_z = thick + bolt.across / 2 + 0.25 mm
+  let wall = bolt.length - thread_out
+  let seat_y = reach - wall
+  let boss_y = seat_y - bolt.head_h - 0.3 mm
+  let slide_l = bolt.length + 0.8 mm
+  let boss_w = 21 mm
+  let boss_h = axis_z + bolt.across / 2 + 2.4 mm
+
+  // Druppelvorm: een cirkel rond de ring, met raaklijnen naar het bouthuisje
+  let far = sqrt(reach * reach + arm_w * arm_w / 4)
+  let t_a = atan2(reach, arm_w / 2) - acos(r_out / far)
+  sketch plan on xy {
+    drop = path([r_out * cos(t_a), r_out * sin(t_a)], arc([-r_out * cos(t_a), r_out * sin(t_a)], through: [0, -r_out]), line([-arm_w / 2, reach]), line([arm_w / 2, reach]))
+    opening = circle(d: open_d)
+    outline = drop - opening
+  }
+  plate = extrude(plan, thick)
+  // Het bouthuisje aan de rand, buiten het bereik van de MagSafe-houder
+  sketch boss_plan on xz(-reach) { boss = rect(boss_w, boss_h, center: [0, boss_h / 2], corner: [0, 0, 6 mm, 6 mm]) }
+  boss = extrude(boss_plan, reach - boss_y)
+  // Vloeiende overgang, want hier komt de meeste kracht
+  boss_foot = fillet(edges(plate.top, boss, concave), 2.8 mm)
+  // Schuine onderrand maakt de ring slanker en print zonder steun
+  back_edge = chamfer(edges(plate.bottom, plate.side(drop.seg[0])), 1.5 mm)
+
+  // Ondiepe groef waarin de ring gelijk met het oppervlak ligt
+  sketch groove_plan on xy(thick) { band = circle(d: ring.od + 2 * play) - circle(d: ring.id - 2 * play) }
+  groove = cut(groove_plan, depth: ring.t)
+
+  // Vrije baan door de afronding, zodat de bout erin kan schuiven
+  sketch slide_plan on xy(thick + 4 mm) { slide = rect(2 * bolt.across / sqrt(3) + 0.5 mm, slide_l, center: [0, boss_y - slide_l / 2]) }
+  slide = cut(slide_plan, depth: 4 mm)
+  // Zeskant die de boutkop moet tegenhouden
+  sketch pocket_plan on xz(-boss_y) { hex = ngon(6, across: bolt.across + 0.4 mm, center: [0, axis_z]) }
+  pocket = cut(pocket_plan, depth: seat_y - boss_y)
+  // Hier steek je de bout doorheen, van binnen naar buiten
+  sketch bore_plan on xz(-(seat_y - 1 mm)) { bore = circle(d: bolt.d + 0.45 mm, center: [0, axis_z]) }
+  bore = cut(bore_plan, depth: wall + 2 mm)
+  // Dwarsgat voor een veiligheidskoordje
+  sketch tether_plan on yz { tether = circle(d: 3 mm, center: [reach - 5 mm, 3.6 mm]) }
+  tether = cut(tether_plan)
+
+  frame ring_seat = place(origin: [0, 0, thick - ring.t], z: [0, 0, 1], x: [1, 0, 0])
+  frame bolt_seat = place(origin: [0, seat_y, axis_z], z: [0, 1, 0], x: [0, 0, 1])
+  frame print_bed = place(plate.bottom, at: [0, 0])
+}

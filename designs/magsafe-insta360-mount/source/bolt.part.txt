@@ -1,0 +1,22 @@
+partdown 3
+part "Camerabout" {
+  material "304 stainless"
+  color "#aeb4ba"
+  bought
+  designation "Zeskantbout 1/4\"-20 UNC x 1/2\""
+
+  param d = 0.25 inch "Schroefdraad"
+  param length = 0.5 inch in 0.5..1 inch "Lengte onder de kop"
+  param across = 11.11 mm "Sleutelwijdte"
+  param head_h = 4.1 mm "Hoogte van de kop"
+
+  // De schacht, met de draad die in de camera gaat
+  sketch shank_plan on xy { rod = circle(d: d) }
+  shank = extrude(shank_plan, length)
+  tip = chamfer(edges(shank.end, shank.sides), 0.6 mm)
+  turns = thread(shank.sides, pitch: 1.27 mm, from: shank.end, length: 10 mm)
+  // De zeskantkop
+  sketch head_plan on xy { hex = turn(ngon(6, across: across), 30 deg) }
+  head = extrude(head_plan, head_h, down: true)
+  frame under_head = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
