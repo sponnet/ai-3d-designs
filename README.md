@@ -106,6 +106,9 @@ Each design lives in its own folder under [`designs/`](./designs/) with source a
   - [`designs/suet-ball-feeder/tube.stl`](./designs/suet-ball-feeder/tube.stl)
   - [`designs/suet-ball-feeder/cap.stl`](./designs/suet-ball-feeder/cap.stl)
   - ![Suet ball feeder preview](./designs/suet-ball-feeder/suet-ball-feeder.png)
+- MagSafe mount for Insta360 X4 3MF/STL/STEP:
+  - [`designs/magsafe-insta360-mount/magsafe-insta360-mount.3mf`](./designs/magsafe-insta360-mount/magsafe-insta360-mount.3mf), [`holder.stl`](./designs/magsafe-insta360-mount/holder.stl), [`holder.step`](./designs/magsafe-insta360-mount/holder.step)
+  - ![MagSafe mount preview](./designs/magsafe-insta360-mount/magsafe-insta360-mount.png)
 
 ## Working with SolidCraft
 
@@ -153,6 +156,3 @@ claude mcp add -s user solidcraft -- solidcraft-cli mcp
 - **Renders are capped at 262,144 triangles.** `render.preflight` reports `admission.triangles` and `render.scene` the triangles per body. A `solid.torus` is about 9,000 triangles; a cylinder is a few hundred. The render error only says *LimitExceeded … triangle/appearance/polyline admission cap*.
 - Sketch text becomes one body per letter, even with `operation: new`.
 - `timeline.redefine` keeps the feature type; to swap a torus for a cylinder, delete the feature and add a new one with the same `name`/`body_name`.
-- MagSafe mount for Insta360 X4 3MF/STL/STEP:
-  - [`designs/magsafe-insta360-mount/magsafe-insta360-mount.3mf`](./designs/magsafe-insta360-mount/magsafe-insta360-mount.3mf), [`holder.stl`](./designs/magsafe-insta360-mount/holder.stl), [`holder.step`](./designs/magsafe-insta360-mount/holder.step)
-  - ![MagSafe mount preview](./designs/magsafe-insta360-mount/magsafe-insta360-mount.png)
